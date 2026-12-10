@@ -1,12 +1,17 @@
 <resources>
     <!-- Base application theme. Light and dark variants come from DayNight. -->
-    <style name="Theme.SolarCharger" parent="Theme.Material3.DayNight">
-        <item name="colorPrimary">@color/sun_yellow</item>
+    <style name="Base.Theme.SolarCharger" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/sun_gold</item>
+        <item name="colorOnPrimary">@color/white</item>
     </style>
+
+    <style name="Theme.SolarCharger" parent="Base.Theme.SolarCharger" />
 
     <!-- Semi-transparent action bar drawn over the solar panel image. -->
     <style name="Theme.SolarCharger.Fullscreen">
         <item name="actionBarStyle">@style/Widget.SolarCharger.ActionBar.Fullscreen</item>
+        <!-- The bar is always dark, so its title and icons must be light in both modes. -->
+        <item name="actionBarTheme">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
         <item name="windowActionBarOverlay">true</item>
         <item name="android:windowBackground">@null</item>
     </style>

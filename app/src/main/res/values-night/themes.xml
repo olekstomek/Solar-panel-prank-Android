@@ -1,0 +1,7 @@
+<resources>
+    <!-- In dark mode the original bright sun yellow reads well, with dark text on it. -->
+    <style name="Theme.SolarCharger" parent="Base.Theme.SolarCharger">
+        <item name="colorPrimary">@color/sun_yellow</item>
+        <item name="colorOnPrimary">@color/on_sun_yellow</item>
+    </style>
+</resources>

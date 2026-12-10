@@ -28,10 +28,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updateLayoutParams
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import pl.olekstomek.solarcharger.databinding.ActivityFullscreenBinding
-import pl.olekstomek.solarcharger.databinding.DialogSettingsBinding
 
 class FullscreenActivity : AppCompatActivity(), SensorEventListener {
 
@@ -56,7 +54,6 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
         setContentView(binding.root)
 
         settingsStore = SettingsStore(this)
-        settings = settingsStore.settings
         sensorManager = requireNotNull(getSystemService<SensorManager>())
         lightSensor = sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT)
 
@@ -72,7 +69,10 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
         binding.batteryAnimation.setOnClickListener { rotateBattery() }
         showChargingState(ChargingState.NOT_CHARGING)
 
-        applySettings(settings)
+        applySettings(settingsStore.settings)
+        supportFragmentManager.setFragmentResultListener(SettingsDialogFragment.REQUEST_KEY, this) { _, _ ->
+            applySettings(settingsStore.settings)
+        }
         hideSystemBars()
 
         if (savedInstanceState == null) {
@@ -165,30 +165,8 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun showSettingsDialog() {
-        val dialogBinding = DialogSettingsBinding.inflate(layoutInflater).apply {
-            skipStartupWarning.isChecked = settings.skipStartupWarning
-            manageBrightness.isChecked = settings.manageBrightness
-            keepScreenOn.isChecked = settings.keepScreenOn
-        }
-
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.title_message_on_start)
-            .setMessage(R.string.message_on_start)
-            .setIcon(R.drawable.ic_baseline_wb_sunny_24)
-            .setView(dialogBinding.root)
-            .setCancelable(false)
-            .setPositiveButton(R.string.confirm_and_save) { _, _ ->
-                val newSettings = Settings(
-                    skipStartupWarning = dialogBinding.skipStartupWarning.isChecked,
-                    manageBrightness = dialogBinding.manageBrightness.isChecked,
-                    keepScreenOn = dialogBinding.keepScreenOn.isChecked,
-                )
-                settingsStore.settings = newSettings
-                applySettings(newSettings)
-                toast(R.string.saved)
-            }
-            .setNegativeButton(R.string.cancel) { _, _ -> toast(R.string.canceled) }
-            .show()
+        if (supportFragmentManager.findFragmentByTag(SettingsDialogFragment.TAG) != null) return
+        SettingsDialogFragment().show(supportFragmentManager, SettingsDialogFragment.TAG)
     }
 
     private fun showBatteryLevel() {
