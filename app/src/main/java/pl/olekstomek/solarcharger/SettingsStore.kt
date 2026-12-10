@@ -12,9 +12,6 @@ data class Settings(
 
 /**
  * Keeps [Settings] and the chosen [SolarPanelBackground] in SharedPreferences.
- *
- * The file name and keys are the same as in version 1.x, so users keep their settings
- * after the update.
  */
 class SettingsStore(context: Context) {
     private val preferences = context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE)
@@ -36,11 +33,10 @@ class SettingsStore(context: Context) {
         set(value) = preferences.edit { putString(KEY_BACKGROUND, value.name) }
 
     private companion object {
-        const val FILE_NAME = "sharedPreferences"
-        // Legacy key name: it stores "don't show the warning", not "show the warning".
-        const val KEY_SKIP_STARTUP_WARNING = "BOOLEAN_KEY_SHOW_ALERT"
-        const val KEY_MANAGE_BRIGHTNESS = "BOOLEAN_KEY_BRIGHTNESS_MANAGE"
-        const val KEY_KEEP_SCREEN_ON = "BOOLEAN_KEY_KEEP_SCREEN_ON"
-        const val KEY_BACKGROUND = "SOLAR_PANEL_BACKGROUND"
+        const val FILE_NAME = "settings"
+        const val KEY_SKIP_STARTUP_WARNING = "skip_startup_warning"
+        const val KEY_MANAGE_BRIGHTNESS = "manage_brightness"
+        const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
+        const val KEY_BACKGROUND = "solar_panel_background"
     }
 }
