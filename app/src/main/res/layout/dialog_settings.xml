@@ -1,26 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Scrolls, so the dialog still fits on a phone in landscape. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingHorizontal="16dp"
-    android:paddingTop="8dp">
+    android:layout_height="wrap_content">
 
-    <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/skip_startup_warning"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/don_t_show_again_this_warning" />
+        android:orientation="vertical"
+        android:paddingTop="8dp">
 
-    <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/manage_brightness"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/allow_to_manage_screen_brightness" />
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/skip_startup_warning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:text="@string/don_t_show_again_this_warning" />
 
-    <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/keep_screen_on"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/keep_screen_on" />
-</LinearLayout>
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/manage_brightness"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:text="@string/allow_to_manage_screen_brightness" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/keep_screen_on"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:text="@string/keep_screen_on" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/solar_panel_picker_title"
+            android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+        <HorizontalScrollView
+            android:id="@+id/solar_panel_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingHorizontal="24dp"
+            android:scrollbars="none">
+
+            <!-- Filled in code with one item_solar_panel_option per SolarPanelBackground. -->
+            <LinearLayout
+                android:id="@+id/solar_panel_options"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

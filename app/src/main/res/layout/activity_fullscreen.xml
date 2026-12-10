@@ -12,7 +12,7 @@
         android:layout_height="match_parent"
         android:contentDescription="@string/solar_panel_image"
         android:scaleType="centerCrop"
-        android:src="@drawable/solar_panel_1" />
+        tools:src="@drawable/solar_panel_1" />
 
     <ImageView
         android:id="@+id/battery_animation"

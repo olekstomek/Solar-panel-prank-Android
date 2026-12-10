@@ -11,9 +11,15 @@
     <string name="issues">Issues and ideas</string>
     <string name="link_to_GitHub" translatable="false">https://github.com/olekstomek/Solar-panel-prank-Android</string>
     <string name="link_to_issues" translatable="false">https://github.com/olekstomek/Solar-panel-prank-Android/issues</string>
-    <string name="change_background_to_solar_1">Change solar panel 1</string>
-    <string name="change_background_to_solar_2">Change solar panel 2</string>
-    <string name="change_background_to_solar_3">Change solar panel 3</string>
+    <string name="next_solar_panel">Next solar panel</string>
+    <string name="solar_panel_picker_title">Solar panel</string>
+    <string name="solar_panel_blue_cells">Blue cells</string>
+    <string name="solar_panel_mono_photo">Close-up</string>
+    <string name="solar_panel_polycrystalline">Polycrystalline</string>
+    <string name="solar_panel_full_black">Full black</string>
+    <string name="solar_panel_half_cut">Half-cut</string>
+    <string name="solar_panel_thin_film">Thin film</string>
+    <string name="solar_panel_shingled">Shingled</string>
     <string name="battery_level">Battery level %1$d%%</string>
     <string name="don_t_show_again_this_warning">Don\'t show this warning again</string>
     <string name="allow_to_manage_screen_brightness">Manage screen brightness</string>

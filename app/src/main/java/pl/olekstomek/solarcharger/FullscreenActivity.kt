@@ -38,6 +38,7 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
     private var lightSensor: Sensor? = null
 
     private var chargingState: ChargingState? = null
+    private var shownBackground: SolarPanelBackground? = null
     /** The latest light reading, so brightness can follow it right after the setting is turned on. */
     private var lastLux: Float? = null
     private var batteryRotation = 0f
@@ -61,7 +62,7 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         keepBatteryClearOfSystemBars()
 
-        binding.solarPanel.setImageResource(settingsStore.background.drawableRes)
+        showBackground(settingsStore.background)
         binding.solarPanel.setOnClickListener { toggleSystemBars() }
 
         batteryRotation = savedInstanceState?.getFloat(STATE_BATTERY_ROTATION) ?: 0f
@@ -72,6 +73,7 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
         applySettings(settingsStore.settings)
         supportFragmentManager.setFragmentResultListener(SettingsDialogFragment.REQUEST_KEY, this) { _, _ ->
             applySettings(settingsStore.settings)
+            showBackground(settingsStore.background)
         }
         hideSystemBars()
 
@@ -118,14 +120,15 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        SolarPanelBackground.fromMenuItemId(item.itemId)?.let { background ->
-            settingsStore.background = background
-            binding.solarPanel.setImageResource(background.drawableRes)
-            return true
-        }
         return when (item.itemId) {
             R.id.settings -> {
                 showSettingsDialog()
+                true
+            }
+            R.id.next_solar_panel -> {
+                val next = settingsStore.background.next()
+                settingsStore.background = next
+                showBackground(next)
                 true
             }
             R.id.action_open_github -> {
@@ -150,6 +153,13 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
         chargingState = state
         binding.batteryAnimation.setImageResource(state.animationRes)
         (binding.batteryAnimation.drawable as? AnimationDrawable)?.start()
+    }
+
+    /** Skips the reload when the picture is already shown: the photos are large to decode. */
+    private fun showBackground(background: SolarPanelBackground) {
+        if (background == shownBackground) return
+        shownBackground = background
+        binding.solarPanel.setImageResource(background.drawableRes)
     }
 
     private fun applySettings(settings: Settings) {
