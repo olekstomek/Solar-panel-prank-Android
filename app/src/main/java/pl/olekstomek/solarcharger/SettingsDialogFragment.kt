@@ -2,6 +2,7 @@ package pl.olekstomek.solarcharger
 
 import android.app.Dialog
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.core.os.bundleOf
@@ -28,13 +29,16 @@ class SettingsDialogFragment : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val settingsStore = SettingsStore(requireContext())
         val settings = settingsStore.settings
-        val binding = DialogSettingsBinding.inflate(layoutInflater).apply {
+        val builder = MaterialAlertDialogBuilder(requireContext())
+        // Inflate with the dialog's themed context, so the checkboxes get the dialog's colors.
+        // The fragment's own layoutInflater would call back into onCreateDialog.
+        val binding = DialogSettingsBinding.inflate(LayoutInflater.from(builder.context)).apply {
             skipStartupWarning.isChecked = settings.skipStartupWarning
             manageBrightness.isChecked = settings.manageBrightness
             keepScreenOn.isChecked = settings.keepScreenOn
         }
 
-        return MaterialAlertDialogBuilder(requireContext())
+        return builder
             .setTitle(R.string.title_message_on_start)
             .setMessage(R.string.message_on_start)
             .setIcon(R.drawable.ic_baseline_wb_sunny_24)

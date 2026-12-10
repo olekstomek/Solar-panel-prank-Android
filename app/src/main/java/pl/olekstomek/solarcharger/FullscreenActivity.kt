@@ -9,14 +9,12 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.BatteryManager
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
@@ -40,6 +38,8 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
     private var lightSensor: Sensor? = null
 
     private var chargingState: ChargingState? = null
+    /** The latest light reading, so brightness can follow it right after the setting is turned on. */
+    private var lastLux: Float? = null
     private var batteryRotation = 0f
     private var systemBarsVisible = true
 
@@ -103,6 +103,7 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
 
     override fun onSensorChanged(event: SensorEvent) {
         val lux = event.values[0]
+        lastLux = lux
         showChargingState(ChargingState.fromLux(lux))
         if (settings.manageBrightness) {
             setWindowBrightness(ScreenBrightness.fromLux(lux))
@@ -154,9 +155,16 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
     private fun applySettings(settings: Settings) {
         this.settings = settings
         binding.root.keepScreenOn = settings.keepScreenOn
-        if (!settings.manageBrightness) {
-            setWindowBrightness(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
-        }
+        // The light sensor reports only when the light changes, so apply the last reading
+        // now instead of waiting for the next change.
+        val lux = lastLux
+        setWindowBrightness(
+            if (settings.manageBrightness && lux != null) {
+                ScreenBrightness.fromLux(lux)
+            } else {
+                WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            },
+        )
     }
 
     private fun setWindowBrightness(brightness: Float) {
@@ -175,12 +183,11 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
             ?.takeIf { it in 0..100 }
             ?: return
 
-        val snackbar = Snackbar.make(binding.root, getString(R.string.battery_level, batteryLevel), Snackbar.LENGTH_LONG)
+        // The large text size comes from snackbarTextViewStyle in the activity theme.
+        Snackbar.make(binding.root, getString(R.string.battery_level, batteryLevel), Snackbar.LENGTH_LONG)
             .setBackgroundTint(getColor(R.color.charging_green))
             .setTextColor(getColor(R.color.white))
-        snackbar.view.findViewById<TextView>(com.google.android.material.R.id.snackbar_text)
-            ?.setTextSize(TypedValue.COMPLEX_UNIT_SP, BATTERY_LEVEL_TEXT_SIZE_SP)
-        snackbar.show()
+            .show()
     }
 
     private fun rotateBattery() {
@@ -241,6 +248,5 @@ class FullscreenActivity : AppCompatActivity(), SensorEventListener {
     private companion object {
         const val STATE_BATTERY_ROTATION = "battery_rotation"
         const val BATTERY_ROTATION_DURATION_MS = 200L
-        const val BATTERY_LEVEL_TEXT_SIZE_SP = 28f
     }
 }
