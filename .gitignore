@@ -83,3 +83,7 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+
+# IntelliJ / Android Studio project files (generated per machine)
+.idea/
+.kotlin/

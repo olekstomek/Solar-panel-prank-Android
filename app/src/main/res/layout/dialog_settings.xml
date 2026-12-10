@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="8dp">
+
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/skip_startup_warning"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/don_t_show_again_this_warning" />
+
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/manage_brightness"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/allow_to_manage_screen_brightness" />
+
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/keep_screen_on"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/keep_screen_on" />
+</LinearLayout>

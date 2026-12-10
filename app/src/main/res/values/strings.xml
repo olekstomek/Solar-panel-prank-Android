@@ -1,31 +1,25 @@
 <resources>
     <string name="app_name">Solar Charger</string>
-    <string name="battery_animation">battery animation</string>
-    <string name="message_on_start">This app is a joke and simulates battery charging depending on the light intensity.
-        Remember not to expose the phone to the sun because it may be damaged!</string>
+    <string name="battery_animation">Battery animation</string>
+    <string name="solar_panel_image">Solar panel image</string>
+    <string name="title_message_on_start">Remember that this app is a joke!</string>
+    <string name="message_on_start">This app is a joke and simulates battery charging depending on the light intensity. Remember not to expose the phone to the sun because it may be damaged!</string>
     <string name="confirm_and_save">Save</string>
-    <string name="title_message_on_start">Remember that this app is joke!</string>
+    <string name="cancel">Cancel</string>
+    <string name="settings">Settings</string>
     <string name="about_github">About app (GitHub)</string>
-    <string name="more_apps">More apps</string>
     <string name="issues">Issues and ideas</string>
-    <string name="link_to_GitHub">https://github.com/olekstomek/Solar-panel-prank-Android</string>
-    <string name="link_to_issues">https://github.com/olekstomek/Solar-panel-prank-Android/issues</string>
+    <string name="link_to_GitHub" translatable="false">https://github.com/olekstomek/Solar-panel-prank-Android</string>
+    <string name="link_to_issues" translatable="false">https://github.com/olekstomek/Solar-panel-prank-Android/issues</string>
     <string name="change_background_to_solar_1">Change solar panel 1</string>
     <string name="change_background_to_solar_2">Change solar panel 2</string>
     <string name="change_background_to_solar_3">Change solar panel 3</string>
-    <string name="battery_level">Battery level</string>
-    <string name="solar_panel_image">solar panel image</string>
-    <string name="don_t_show_again_this_warning">Don\'t show again this warning!</string>
+    <string name="battery_level">Battery level %1$d%%</string>
+    <string name="don_t_show_again_this_warning">Don\'t show this warning again</string>
     <string name="allow_to_manage_screen_brightness">Manage screen brightness</string>
-    <string name="settings">Settings</string>
-    <string name="cancel">Cancel</string>
-    <string name="alert_disabled">Alert will be not show again</string>
-    <string name="alert_enabled">Alert will be show again</string>
-    <string name="brightness_disabled">Brightness management disabled</string>
-    <string name="brightness_enabled">Brightness management enabled</string>
+    <string name="keep_screen_on">Keep screen on</string>
     <string name="saved">Saved</string>
     <string name="canceled">Canceled</string>
-    <string name="keep_screen_on">Keep screen on (run app again)</string>
-    <string name="keep_screen_on_enabled">Keep screen on enabled</string>
-    <string name="keep_screen_on_disabled">Keep screen on disabled</string>
+    <string name="no_light_sensor">This device has no light sensor, so the solar panel cannot work</string>
+    <string name="no_browser">No app found to open the link</string>
 </resources>
