@@ -5,7 +5,7 @@ An Android application that reacts to light levels and simulates battery chargin
 
 Check video:
 
-[![Solar panel prank Android](http://img.youtube.com/vi/qHGJpQYYuLQ/0.jpg)](http://www.youtube.com/watch?v=qHGJpQYYuLQ "Solar panel prank Android")
+[![Solar panel prank Android](https://img.youtube.com/vi/qHGJpQYYuLQ/0.jpg)](https://www.youtube.com/watch?v=qHGJpQYYuLQ "Solar panel prank Android")
 
 It is a simple application written for fun and for a joke. The application simulates the charging of the phone battery depending on the light intensity. If there is too little lighting, you see a message that the quality is low. If there is enough light intensity you will see battery charging animations (animation will be slow or fast depending on Lux (lx)).
 

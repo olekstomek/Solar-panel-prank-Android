@@ -12,5 +12,12 @@
     <style name="Theme.SolarCharger.Fullscreen">
         <item name="windowActionBarOverlay">true</item>
         <item name="android:windowBackground">@null</item>
+        <item name="snackbarTextViewStyle">@style/Widget.SolarCharger.Snackbar.TextView</item>
+    </style>
+
+    <!-- Big text for the battery level Snackbar, set through the public theme attribute
+         instead of looking up Material's internal snackbar_text view id. -->
+    <style name="Widget.SolarCharger.Snackbar.TextView" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textSize">28sp</item>
     </style>
 </resources>
