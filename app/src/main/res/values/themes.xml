@@ -7,16 +7,10 @@
 
     <style name="Theme.SolarCharger" parent="Base.Theme.SolarCharger" />
 
-    <!-- Semi-transparent action bar drawn over the solar panel image. -->
+    <!-- The default Material3 action bar floats over the solar panel image
+         instead of pushing it down, so the picture keeps the whole screen. -->
     <style name="Theme.SolarCharger.Fullscreen">
-        <item name="actionBarStyle">@style/Widget.SolarCharger.ActionBar.Fullscreen</item>
-        <!-- The bar is always dark, so its title and icons must be light in both modes. -->
-        <item name="actionBarTheme">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
         <item name="windowActionBarOverlay">true</item>
         <item name="android:windowBackground">@null</item>
-    </style>
-
-    <style name="Widget.SolarCharger.ActionBar.Fullscreen" parent="Widget.Material3.ActionBar.Solid">
-        <item name="background">@color/black_overlay</item>
     </style>
 </resources>
