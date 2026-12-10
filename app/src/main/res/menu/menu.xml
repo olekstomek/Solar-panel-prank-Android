@@ -4,14 +4,8 @@
         android:id="@+id/settings"
         android:title="@string/settings" />
     <item
-        android:id="@+id/change_background_to_solar_1"
-        android:title="@string/change_background_to_solar_1" />
-    <item
-        android:id="@+id/change_background_to_solar_2"
-        android:title="@string/change_background_to_solar_2" />
-    <item
-        android:id="@+id/change_background_to_solar_3"
-        android:title="@string/change_background_to_solar_3" />
+        android:id="@+id/next_solar_panel"
+        android:title="@string/next_solar_panel" />
     <item
         android:id="@+id/action_open_github"
         android:title="@string/about_github" />
